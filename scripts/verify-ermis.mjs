@@ -17,8 +17,8 @@ for(const m of catalog.models){
  assert(m.materialOptions.some(p=>p.id===m.defaultMaterial));
  for(const p of m.materialOptions){assert(p.native);for(const asset of [p.texture,p.previewImage]){const bytes=fs.readFileSync('public/'+asset);assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP')}}
 }
-const bundle=await build({stdin:{contents:"export * from './src/catalog-data.js';export {materialsFor,materialIdFor} from './src/product-materials.js';export {monumentMaterials} from './src/materials.js';",resolveDir:process.cwd()},bundle:true,write:false,platform:'node',format:'esm',define:{'import.meta.env.BASE_URL':'"/"'}});
-const {allProducts,catalogProducts,monumentModels,findModel,findProduct,materialsFor,materialIdFor,monumentMaterials}=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].text).toString('base64'));
+const bundle=await build({stdin:{contents:"export * from './src/catalog-data.js';export {monumentGroup} from './src/catalog-order.js';export {resolvePaving,porcelainMaterials,pavingFamily} from './src/paving-products.js';export {materialsFor,materialIdFor} from './src/product-materials.js';export {monumentMaterials} from './src/materials.js';",resolveDir:process.cwd()},bundle:true,write:false,platform:'node',format:'esm',define:{'import.meta.env.BASE_URL':'"/"'}});
+const {allProducts,catalogProducts,monumentModels,findModel,findProduct,materialsFor,materialIdFor,monumentMaterials,monumentGroup,resolvePaving,porcelainMaterials,pavingFamily}=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].text).toString('base64'));
 assert.equal(new Set(allProducts.map(m=>m.id)).size,allProducts.length);
 for(const [oldId] of Object.entries(replacements.aliases)){
  assert(!catalogProducts.some(m=>m.id===oldId),'duplicate card remains '+oldId);
@@ -44,3 +44,11 @@ for(const [oldId] of Object.entries(replacements.aliases)){
  const target=findProduct(oldId);assert(target.searchAliases.includes(legacy.name),'legacy name searchable: '+legacy.name);
 }
 console.log('PASS: Цефея has its familiar display name; all 124 consolidated product names remain searchable without duplicate cards.');
+
+const groups=monumentModels.map(monumentGroup);assert.deepEqual(groups,[...groups].sort((a,b)=>a-b),'plain, decorated, family, sculpture order');
+assert.equal(monumentModels[0].id,'ermis-2');
+assert(monumentModels.filter(m=>m.audience==='family'&&monumentGroup(m)!==3).every(m=>monumentGroup(m)===2));
+assert.deepEqual(catalogProducts.filter(m=>m.category==='monuments').map(m=>m.id),monumentModels.map(m=>m.id),'catalog and constructor order match');
+for(const m of monumentModels)assert(['shanxi','ermis-k06','ermis-k13','ermis-k22','ermis-k23','ermis-k24','ermis-k25'].includes(m.defaultMaterial),'black initial material '+m.id);
+for(const material of porcelainMaterials){const p=resolvePaving(pavingFamily,material.id);assert.equal(p.pavingType,'porcelain');assert(p.variants.every(v=>v.price===null&&!v.dimensions.length));assert(materialsFor(pavingFamily).some(m=>m.id===material.id));}
+console.log('PASS: ordered black monument groups; one covering family includes all porcelain shades with inquiry pricing and unspecified format.');

@@ -214,3 +214,5 @@ button.text-link.contact-trigger{background:none;border:0;border-bottom:1px soli
 @media(max-width:1000px){.services-bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bento-card{min-height:260px}}
 @media(max-width:700px){.services-bento{gap:12px}.bento-card{min-height:210px;padding:18px;border-radius:8px}.bento-card h3{font-size:20px}.bento-card.bento-wide{min-height:240px}.bento-action{font-size:13px}}
 @media(max-width:350px){.bento-card{padding:14px}.bento-card h3{font-size:18px}}
+
+.covering-picker>label{display:grid;gap:10px;margin-bottom:16px}

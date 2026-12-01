@@ -1,5 +1,5 @@
 import React,{useEffect,useRef} from 'react';
-export const productCategories={all:'Все изделия',monuments:'Памятники',memorials:'Мемориальные комплексы',slabs:'Надгробные плиты',vases:'Вазы',crosses:'Кресты',paving:'Плитка и покрытие',fences:'Оградки',furniture:'Скамейки и столики'};
+export const productCategories={all:'Все изделия',monuments:'Памятники',memorials:'Мемориальные комплексы',slabs:'Надгробные плиты',vases:'Вазы',crosses:'Кресты',paving:'Плитка и покрытия',fences:'Оградки',furniture:'Скамейки и столики'};
 export const categoryLink=category=>category==='all'?'?page=catalog':category==='monuments'?'?page=catalog&category=monuments':`?page=${category}`;
 export function CategoryNav({category}){
  const ref=useRef(null);
