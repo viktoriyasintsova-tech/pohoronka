@@ -3,6 +3,7 @@ import {monumentMaterials,stoneMaterials} from './materials';
 export const concreteMaterials=[{id:'concrete-gray',name:'Бетон · серый',hex:'#9b9992'},{id:'concrete-graphite',name:'Бетон · графит',hex:'#555655'},{id:'concrete-brown',name:'Бетон · коричневый',hex:'#7b5b46'},{id:'concrete-red',name:'Бетон · красный',hex:'#a16450'},{id:'concrete-sand',name:'Бетон · песочный',hex:'#c4ae85'}];
 const nativeStoneIds={gabbro:'ermis-k06',red:'ermis-k05',gray:'ermis-k03','tan-brown':'ermis-k12'};
 export function materialsFor(item){
+ if(item.category==='memorials')return [];
  if(item.materialOptions){
   if(item.category!=='monuments')return item.materialOptions;
   const nativeIds=new Set(item.materialOptions.map(m=>m.id));
